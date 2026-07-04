@@ -1,0 +1,82 @@
+{
+    "title": "Trend Report Generator — Automated Market Intelligence PDF",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "sources": {
+            "title": "Fontes",
+            "type": "array",
+            "description": "Selecione as fontes para buscar relatórios. Deixe vazio para buscar em todas as fontes disponíveis.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "maxReportsPerSource": {
+            "title": "Máximo de relatórios por fonte",
+            "type": "integer",
+            "description": "Número máximo de relatórios a extrair de cada fonte.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20,
+            "unit": "relatórios"
+        },
+        "checkNewOnly": {
+            "title": "Apenas novos relatórios",
+            "type": "boolean",
+            "description": "Se ativado, apenas relatórios publicados desde a última execução serão incluídos. Ideal para monitoramento contínuo.",
+            "default": false
+        },
+        "outputLanguage": {
+            "title": "Idioma do relatório PDF",
+            "type": "string",
+            "description": "Idioma do PDF gerado.",
+            "default": "pt",
+            "enum": ["pt", "en"],
+            "enumTitles": ["Português", "English"]
+        },
+        "generatePdf": {
+            "title": "Gerar PDF",
+            "type": "boolean",
+            "description": "Se ativado, gera o PDF completo com sumário, seções e análise de oportunidades. Desative para obter apenas os dados brutos (mais rápido).",
+            "default": true
+        },
+        "trendKeywords": {
+            "title": "Palavras-chave de tendências",
+            "type": "array",
+            "description": "Palavras-chave personalizadas para o cálculo do Trend Score. Deixe vazio para usar as palavras-chave padrão.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "categories": {
+            "title": "Categorias",
+            "type": "array",
+            "description": "Categorias de relatórios a incluir.",
+            "editor": "json",
+            "default": ["marketing", "design", "technology", "entertainment", "media", "business"],
+            "prefill": ["marketing", "design", "technology", "entertainment", "media", "business"]
+        },
+        "userInterests": {
+            "title": "Interesses do usuário",
+            "type": "array",
+            "description": "Palavras-chave de interesse para curadoria dos relatórios. Apenas relatórios que mencionam estes termos serão incluídos no PDF final. Ex: ['IA generativa', 'sustentabilidade', 'creator economy', 'retail media']",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "downloadPdfs": {
+            "title": "Baixar PDFs das fontes",
+            "type": "boolean",
+            "description": "Se ativado, tenta baixar e ler os PDFs originais para extrair texto e gráficos.",
+            "default": true
+        },
+        "proxyConfiguration": {
+            "title": "Configuração de Proxy",
+            "type": "object",
+            "description": "Use proxy para acessar sites com restrição geográfica ou anti-bot. Recomendado para Euromonitor e sites com Cloudflare.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": false }
+        }
+    },
+    "required": []
+}

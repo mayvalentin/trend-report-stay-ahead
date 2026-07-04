@@ -1,0 +1,32 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Relatórios de Tendências",
+            "transformation": {
+                "fields": [
+                    "source_name", "report_title", "category",
+                    "report_date", "trend_score", "trend_tags",
+                    "report_url", "download_url", "company_name",
+                    "summary"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "source_name": { "label": "Fonte", "format": "text" },
+                    "report_title": { "label": "Título do Relatório", "format": "text" },
+                    "category": { "label": "Categoria", "format": "text" },
+                    "report_date": { "label": "Data", "format": "date" },
+                    "trend_score": { "label": "Trend Score", "format": "number" },
+                    "trend_tags": { "label": "Tags", "format": "array" },
+                    "report_url": { "label": "URL", "format": "link" },
+                    "download_url": { "label": "Download", "format": "link" },
+                    "company_name": { "label": "Empresa", "format": "text" },
+                    "summary": { "label": "Resumo", "format": "text" }
+                }
+            }
+        }
+    }
+}

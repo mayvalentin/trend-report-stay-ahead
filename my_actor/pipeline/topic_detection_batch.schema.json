@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trend-report.apify.actor/schemas/topic-detection-batch.json",
+  "title": "Topic Detection Batch — Trend Report",
+  "description": "Output schema for the classification pipeline: a batch of topic detections produced during one run. Each detection links a topic to a source via a keyword match in a report.",
+  "type": "object",
+  "required": ["run_id", "started_at", "detections", "summary"],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Unique run identifier (e.g. 'run-20260704-100000')",
+      "examples": ["run-20260704-100000"]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the run started"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the run ended"
+    },
+    "detections": {
+      "type": "array",
+      "description": "All topic detections found in this run",
+      "items": {
+        "$ref": "#/$defs/detection"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/runSummary"
+    },
+    "hot_topics": {
+      "type": "array",
+      "description": "Topics trending across multiple sources",
+      "items": {
+        "$ref": "#/$defs/hotTopic"
+      }
+    },
+    "priority_topics": {
+      "type": "array",
+      "description": "Topics ranked for report generation priority",
+      "items": {
+        "$ref": "#/$defs/priorityTopic"
+      }
+    },
+    "source_rankings": {
+      "type": "array",
+      "description": "Sources ranked by trending topic count",
+      "items": {
+        "$ref": "#/$defs/sourceReport"
+      }
+    },
+    "cross_source_trends": {
+      "type": "array",
+      "description": "Keywords detected in multiple sources (strongest trend signals)",
+      "items": {
+        "$ref": "#/$defs/crossSourceTrend"
+      }
+    }
+  },
+  "$defs": {
+    "detection": {
+      "type": "object",
+      "required": ["topic_name", "source_id", "report_title", "matched_keyword"],
+      "properties": {
+        "topic_name": {
+          "type": "string",
+          "description": "Canonical topic name (lowercase, normalized)"
+        },
+        "topic_display_name": {
+          "type": "string",
+          "description": "Display-friendly topic name for reports"
+        },
+        "topic_category": {
+          "type": "string",
+          "enum": ["marketing", "design", "technology", "entertainment", "media", "business", "general"]
+        },
+        "source_id": {
+          "type": "string",
+          "description": "Source slug (unesco, dni, mit_sloan, ...)"
+        },
+        "report_title": {
+          "type": "string",
+          "description": "Title of the source report where found"
+        },
+        "report_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to the source report"
+        },
+        "report_date": {
+          "type": "string",
+          "description": "Publication date from source (free-form: 'January 2026', '2026-01-15')"
+        },
+        "matched_keyword": {
+          "type": "string",
+          "description": "The specific keyword that triggered this detection"
+        },
+        "frequency": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many times the keyword appeared in the report"
+        },
+        "relevance": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Local relevance score within this report"
+        },
+        "context_snippet": {
+          "type": "string",
+          "maxLength": 250,
+          "description": "Surrounding text excerpt for human review"
+        },
+        "detected_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this detection was recorded"
+        }
+      }
+    },
+    "runSummary": {
+      "type": "object",
+      "properties": {
+        "sources_requested": { "type": "integer" },
+        "sources_succeeded": { "type": "integer" },
+        "sources_failed": { "type": "integer" },
+        "reports_scraped": { "type": "integer" },
+        "reports_filtered": { "type": "integer", "description": "Removed by noise filter" },
+        "reports_processed": { "type": "integer", "description": "After filtering" },
+        "topics_detected": { "type": "integer", "description": "Total detection rows" },
+        "topics_new": { "type": "integer", "description": "First-time topics this run" },
+        "topics_updated": { "type": "integer", "description": "Existing topics with new detections" },
+        "total_topics_in_db": { "type": "integer", "description": "Cumulative topics across all runs" },
+        "hot_trends_count": { "type": "integer" },
+        "error_summary": { "type": "string" }
+      }
+    },
+    "hotTopic": {
+      "type": "object",
+      "properties": {
+        "topic_id": { "type": "integer" },
+        "display_name": { "type": "string" },
+        "category": { "type": "string" },
+        "trend_status": { "type": "string", "enum": ["emerging", "trending", "established", "declining"] },
+        "trend_score": { "type": "number" },
+        "source_count": { "type": "integer" },
+        "detection_count": { "type": "integer" },
+        "sources": { "type": "string", "description": "Comma-separated source names" },
+        "active_sources": { "type": "integer" }
+      }
+    },
+    "priorityTopic": {
+      "type": "object",
+      "properties": {
+        "topic_id": { "type": "integer" },
+        "display_name": { "type": "string" },
+        "category": { "type": "string" },
+        "trend_status": { "type": "string" },
+        "trend_score": { "type": "number" },
+        "priority": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"],
+          "description": "critical=established+highScore, high=trending, medium=emerging+3detections, low=rest"
+        }
+      }
+    },
+    "sourceReport": {
+      "type": "object",
+      "properties": {
+        "source_id": { "type": "string" },
+        "source_name": { "type": "string" },
+        "topic_count": { "type": "integer" },
+        "trending_count": { "type": "integer", "description": "Topics with status trending or established" },
+        "emerging_count": { "type": "integer" }
+      }
+    },
+    "crossSourceTrend": {
+      "type": "object",
+      "properties": {
+        "display_name": { "type": "string" },
+        "category": { "type": "string" },
+        "source_count": { "type": "integer", "description": "Number of unique sources that mention this" },
+        "source_names": { "type": "string", "description": "Comma-separated source display names" },
+        "total_detections": { "type": "integer" },
+        "avg_relevance": { "type": "number" }
+      }
+    }
+  }
+}

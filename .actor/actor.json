@@ -1,0 +1,40 @@
+{
+    "actorSpecification": 1,
+    "name": "trend-report-stay-ahead",
+    "title": "Trend Report Generator — Automated Market Intelligence PDF",
+    "seoTitle": "Trend Report Generator — Market Intelligence PDF",
+    "description": "Automated market research from 15+ institutions (UNESCO, Deloitte, MIT) → PDF with trend scores, cross-source analysis & insights.",
+    "seoDescription": "Scrape trend reports from 15+ institutions (UNESCO, Deloitte, MIT). Generate professional PDF with cross-source trend scores & competitive intelligence.",
+    "version": "1.5",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-playwright",
+        "generatedBy": "Hermes Agent with DeepSeek v4"
+    },
+    "categories": [
+        "MARKETING",
+        "AI",
+        "SEO_TOOLS",
+        "AUTOMATION",
+        "BUSINESS"
+    ],
+    "seoKeywords": [
+        "market-research",
+        "competitive-intelligence",
+        "trend-report",
+        "pdf-generator",
+        "automation",
+        "business-intelligence",
+        "web-scraping",
+        "research",
+        "portuguese",
+        "reports"
+    ],
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "usesStandbyMode": false
+}
